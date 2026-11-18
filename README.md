@@ -51,22 +51,38 @@ No sentence in the article describes any Table 7 value as simulated, synthetic o
 The whole table follows from one seeded NumPy program (`replay.py`):
 
 ```python
+import numpy as np
+
 np.random.seed(42)
+table7 = {}
 n = 24
-veg_cover   = np.random.uniform(10, 70, n)
-soil_cover  = np.random.uniform(5, 50, n)
-urban_cover = np.random.uniform(20, 90, n)
-np.random.uniform(size=n)                    # a fourth column, not in Table 7
-temp        = np.random.uniform(25, 40, n)
-rainfall    = np.random.uniform(50, 300, n)
-np.random.random_sample(231)                 # 231 draws not in Table 7
-n = 25
-ph          = np.random.uniform(7, 9.5, n)
-ec          = np.random.uniform(3000, 7000, n)
-# ... then, in Table 7's column order: hardness (600, 1600), calcium (150, 500),
-# magnesium (80, 200), TDS (1500, 3000), chloride (500, 2000), salinity (2.5, 6),
-# sodium (200, 700), potassium (20, 60), nitrate (60, 120), sulphate (400, 1000),
-# fluoride (2, 6), TP (2, 6), total alkalinity (300, 900)
+table7["Veg Cover"]   = np.random.uniform(10, 70, n)     # draws 0-23
+table7["Soil Cover"]  = np.random.uniform(5, 50, n)      # draws 24-47
+table7["Urban Cover"] = np.random.uniform(20, 90, n)     # draws 48-71
+np.random.uniform(size=n)                                # draws 72-95: a fourth column, not in Table 7
+table7["Temp"]        = np.random.uniform(25, 40, n)     # draws 96-119
+table7["Rainfall"]    = np.random.uniform(50, 300, n)    # draws 120-143
+np.random.random_sample(231)                             # draws 144-374: not in Table 7
+n = 25                                                   # water-quality columns, draws 375-749
+table7["pH"]                     = np.random.uniform(7, 9.5, n)
+table7["EC (uS/cm)"]             = np.random.uniform(3000, 7000, n)
+table7["Total Hardness (mg/l)"]  = np.random.uniform(600, 1600, n)
+table7["Calcium"]                = np.random.uniform(150, 500, n)
+table7["Magnesium (mg/l)"]       = np.random.uniform(80, 200, n)
+table7["TDS (mg/l)"]             = np.random.uniform(1500, 3000, n)
+table7["CHLORIDE (mg/l)"]        = np.random.uniform(500, 2000, n)
+table7["SALINITY (PSU)"]         = np.random.uniform(2.5, 6, n)
+table7["SODIUM (mg/l)"]          = np.random.uniform(200, 700, n)
+table7["POTASSIUM (mg/l)"]       = np.random.uniform(20, 60, n)
+table7["NITRATE (mg/l)"]         = np.random.uniform(60, 120, n)
+table7["SULPHATE (mg/l)"]        = np.random.uniform(400, 1000, n)
+table7["FLUORIDE (mg/l)"]        = np.random.uniform(2, 6, n)
+table7["TP (mg/l)"]              = np.random.uniform(2, 6, n)
+table7["Total Alkalinity (mg/l)"] = np.random.uniform(300, 900, n)
+
+# Table 7 prints the first 23 draws of each column, to 2 decimals
+for name, values in table7.items():
+    print(name, np.round(values[:23], 2))
 ```
 
 - **Ranges.** Every column is uniform between round limits. All 455 reproduced cells lie inside
